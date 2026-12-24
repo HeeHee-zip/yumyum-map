@@ -157,15 +157,16 @@
     @media (min-width:761px){ .map-notice{left:60px} }
 
     .leaflet-container{font-family:var(--font-serif);background:#ECE7F5}
-    /* 지도 타일도 살짝 채도를 낮춰 라벤더 무드에 차분히 어울리게 (핀에는 영향 없음) */
-    .leaflet-tile-pane{filter:saturate(.72) brightness(1.02) contrast(.96)}
-    .leaflet-control-attribution{font-size:9.5px;background:rgba(255,253,249,.86) !important;border-radius:8px 0 0 0;color:var(--ink-3)}
+    /* 지도 타일(HOT 파스텔 스타일)을 살짝 채도를 낮춰 라벤더 무드에 차분히 어울리게 (핀에는 영향 없음) */
+    .leaflet-tile-pane{filter:saturate(.66) brightness(1.035) contrast(.92)}
+    .leaflet-control-attribution{font-size:9px;line-height:1.45;background:rgba(255,253,249,.86) !important;border-radius:8px 0 0 0;color:var(--ink-3);padding:1px 6px 1px 5px}
+    .leaflet-control-attribution a{color:var(--ink-2)}
     .leaflet-control-zoom{border:0 !important;box-shadow:var(--shadow-sm) !important;border-radius:12px !important;overflow:hidden}
     .leaflet-control-zoom a{border-radius:0 !important;color:var(--ink-2) !important;border-color:var(--line) !important;background:var(--paper) !important}
     .map-pin{background:transparent;border:0}
-    .map-pin span{display:block;width:26px;height:26px;border-radius:50%;border:2px solid #FFFDF9;box-shadow:0 2px 8px rgba(46,40,66,.28);transition:transform .16s,box-shadow .16s;transform:scale(var(--s,1))}
+    .map-pin span{display:block;width:26px;height:26px;border-radius:50%;border:2.5px solid #FFFDF9;box-shadow:0 0 0 1px rgba(75,62,120,.20),0 3px 8px rgba(46,40,66,.34);transition:transform .16s,box-shadow .16s;transform:scale(var(--s,1))}
     .map-pin:hover span{--s:1.18}
-    .map-pin.active span{--s:1.34;box-shadow:0 0 0 4px rgba(122,102,194,.32),0 4px 10px rgba(46,40,66,.28)}
+    .map-pin.active span{--s:1.34;box-shadow:0 0 0 4px rgba(122,102,194,.34),0 0 0 1px rgba(75,62,120,.20),0 5px 12px rgba(46,40,66,.36)}
 
     .map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;gap:11px;background:rgba(255,253,249,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(75,62,120,.18);padding:11px;animation:pop-card .22s ease-out}
     @keyframes pop-card{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -276,14 +277,28 @@
 
     /* ---------- 푸터 ---------- */
     .site-footer{margin:30px 0 10px;padding:24px 12px 28px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-    .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-    .foot-link{display:inline-flex;align-items:center;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;box-shadow:var(--shadow-sm);transition:transform .12s,border-color .15s}
+    .foot-links{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
+    .foot-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;box-shadow:var(--shadow-sm);transition:transform .12s,border-color .15s,background .15s}
     .foot-link:hover{border-color:var(--line-strong)}
     .foot-link:active{transform:scale(.97)}
-    .foot-link.ig{color:#9C5E9A}
-    .foot-link.blog{color:#567E63}
     .foot-link.rec{color:var(--lav-d);background:linear-gradient(135deg,#F5F0FD,#EAE2F8);border-color:rgba(122,102,194,.34)}
+    /* 대표 블로그 버튼 — 푸터에서 가장 눈에 띄는 라벤더 솔리드 알약 */
+    .foot-blog{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:340px;background:linear-gradient(135deg,#8B76D4 0%,#6E5AB8 100%);color:#FFFDF9;border:1px solid rgba(75,62,120,.22);border-radius:999px;padding:13px 14px;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.35;box-shadow:0 8px 22px rgba(110,90,184,.30),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .14s,box-shadow .18s,filter .18s}
+    .foot-blog:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(110,90,184,.38),inset 0 1px 0 rgba(255,255,255,.24);filter:brightness(1.05)}
+    .foot-blog:active{transform:scale(.98)}
+    .foot-blog .fb-ico{font-size:15px;line-height:1;flex:0 0 auto}
+    .foot-blog .fb-txt{word-break:keep-all;overflow-wrap:anywhere}
+    .foot-blog .fb-arr{font-size:13px;line-height:1;opacity:.85;margin-left:1px;white-space:nowrap}
     .foot-note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.78}
+    /* 약관·카피라이트처럼 맨 아래 아주 작고 은은한 인스타그램 링크 */
+    .foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 7px;margin-top:2px;font-size:10.5px;color:var(--ink-3);line-height:1.6;letter-spacing:0}
+    .foot-legal .sep{opacity:.55}
+    .foot-ig{color:var(--ink-3);text-decoration:none;border:0;background:none;padding:2px 1px;transition:color .15s}
+    .foot-ig:hover,.foot-ig:focus-visible{color:var(--lav-d);text-decoration:underline;text-underline-offset:3px}
+    @media (min-width:761px){
+      .foot-links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+      .foot-blog{width:auto;max-width:none;gap:8px;padding:13px 24px;font-size:14.5px}
+    }
 
     /* ---------- 💌 추천 안내 모달 ---------- */
     .modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,40,66,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:modal-fade .18s ease-out}
@@ -424,17 +439,20 @@
     <!-- ================= 푸터 ================= -->
     <footer class="site-footer">
       <div class="foot-links">
-        <a class="foot-link ig" href="https://www.instagram.com/oneul.hanip.zip/" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📷</span> 인스타그램 @oneul.hanip.zip
-        </a>
-        <a class="foot-link blog" href="https://blog.naver.com/dahee_hee" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📝</span> 네이버 블로그 Daheehee's TMI BOX
+        <a class="foot-blog" href="https://blog.naver.com/dahee_hee" target="_blank" rel="noopener noreferrer">
+          <span class="fb-ico" aria-hidden="true">📝</span>
+          <span class="fb-txt">네이버 블로그 · Daheehee's TMI BOX 보러가기 <span class="fb-arr" aria-hidden="true">→</span></span>
         </a>
         <button type="button" class="foot-link rec" id="recBtnFoot" data-rec>
           <span aria-hidden="true">💌</span> 맛집 추천하기
         </button>
       </div>
       <p class="foot-note">이 지도의 맛집은 모두 블로그 주인이 직접 맛본 곳이에요.<br>자세한 후기와 사진은 블로그에서 확인하세요 ◡̈</p>
+      <div class="foot-legal">
+        <span>© HeeHee-zip</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a class="foot-ig" href="https://www.instagram.com/oneul.hanip.zip/" target="_blank" rel="noopener noreferrer">인스타그램 @oneul.hanip.zip</a>
+      </div>
     </footer>
   </div>
 
@@ -746,9 +764,11 @@
           scrollWheelZoom: true,
           attributionControl: true
         });
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+          subdomains: 'abc',
           maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+          detectRetina: true,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Tiles: <a href="https://www.hotosm.org/" target="_blank" rel="noopener">HOT</a> · hosted by <a href="https://openstreetmap.fr/" target="_blank" rel="noopener">OSM France</a>'
         }).on('tileload', function () {
           tilesLoaded++;
           hideTileNotice();
