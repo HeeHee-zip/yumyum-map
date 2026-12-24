@@ -661,5 +661,20 @@ window.PLACES = [
     status: "planned",
     myRating: null,
     naverRating: null
+  },
+  {
+    id: "p41",
+    name: "라성돌판오리구이 동탄점",
+    area: "병점",
+    category: "고기·구이",
+    oneLiner: "잡내 없는 돌판 오리로스·주물럭 반반! 웰컴 동동주와 서비스 오리탕까지 알찬 곳",
+    blogUrl: "https://blog.naver.com/dahee_hee/224529695503",
+    naverMapUrl: "https://naver.me/G6Rey5QM",
+    lat: 37.212861,
+    lng: 127.052070,
+    thumb: "images/41_raseong-duck.jpg",
+    status: "visited",
+    myRating: 4.5,
+    naverRating: null
   }
 ];
