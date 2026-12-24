@@ -646,5 +646,20 @@ window.PLACES = [
     status: "visited",
     myRating: 3.5,
     naverRating: null
+  },
+  {
+    id: "p40",
+    name: "창심관 동탄점",
+    area: "동탄",
+    category: "고기·구이",
+    oneLiner: "동탄 북광장 구워 주는 숯불 돼지고기집 — 다음에 가볼 곳!",
+    blogUrl: "",
+    naverMapUrl: "https://map.naver.com/p/search/%EC%B0%BD%EC%8B%AC%EA%B4%80%20%EB%8F%99%ED%83%84%EC%A0%90",
+    lat: 37.205215,
+    lng: 127.074260,
+    thumb: "",
+    status: "planned",
+    myRating: null,
+    naverRating: null
   }
 ];
