@@ -13,8 +13,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-  <!-- Leaflet (무료 오픈스트리트맵 지도 · API 키 불필요) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
     /* ============================================================
        희희의 냠냠맵 · 병점·동탄 맛집 지도 — 스타일
@@ -140,33 +138,49 @@
 
     /* ---------- 1. 지도 탭 ---------- */
     .panel{padding-top:12px}
-    .map-toolbar{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+    .map-toolbar{display:flex;flex-direction:column;gap:3px;margin:0 auto 10px;max-width:640px}
     .map-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
     .map-count{font-size:12.5px;color:var(--ink-3);font-weight:400}
     .link-btn{border:0;background:none;color:var(--lav-d);font-weight:700;font-size:12.5px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;padding:5px 2px}
-    .map-wrap{position:relative;isolation:isolate;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#ECE7F5}
-    #map{height:calc(100vh - 398px);min-height:340px;max-height:68vh;width:100%}
+    .map-wrap{position:relative;isolation:isolate;max-width:640px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(150,130,110,.28);box-shadow:0 14px 34px rgba(75,62,120,.12);background:#FDF6E4}
+    #map{position:relative;width:100%;aspect-ratio:780/960;background:#FDF6E4}
+    .wc-stage{position:absolute;inset:0;overflow:hidden}
+    .wc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+    .wc-labels,.wc-pins{position:absolute;inset:0}
+    .wc-lm{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;font-family:var(--font-serif);font-weight:700;font-size:11px;line-height:1.35;letter-spacing:-.02em;color:#4E3F72;background:rgba(255,252,244,.86);border:1px solid rgba(150,130,110,.34);border-radius:999px;padding:2px 8px;box-shadow:0 2px 7px rgba(75,62,120,.12),inset 0 1px 0 rgba(255,255,255,.6);white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+    .wc-lm small{font-size:8.5px;font-weight:400;letter-spacing:0;color:#7A6C92;background:rgba(234,226,248,.78);border-radius:999px;padding:0 5px;line-height:1.55}
     @media (min-width:761px){
-      #map{height:calc(100vh - 440px);min-height:360px;max-height:none}
+      .wc-lm{font-size:13px;padding:3px 11px;gap:5px}
+      .wc-lm small{font-size:10px;padding:1px 7px}
     }
-    .map-fallback{height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:26px;background:linear-gradient(160deg,#F7F3FD,#EDE7F8);color:#5A5080}
-    .map-fallback .mf-ico{font-size:42px}
-    .map-fallback p{margin:0;font-size:13.5px;line-height:1.7;font-weight:400;max-width:330px}
-    .map-fallback .btn{margin-top:4px}
-    .map-notice{position:absolute;left:56px;right:10px;top:10px;z-index:550;background:rgba(255,253,249,.97);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-sm);text-align:center;line-height:1.55}
-    @media (min-width:761px){ .map-notice{left:60px} }
-
-    .leaflet-container{font-family:var(--font-serif);background:#ECE7F5}
-    /* 지도 타일(HOT 파스텔 스타일)을 살짝 채도를 낮춰 라벤더 무드에 차분히 어울리게 (핀에는 영향 없음) */
-    .leaflet-tile-pane{filter:grayscale(1) brightness(1.20) contrast(0.70) opacity(0.90)}
-    .leaflet-control-attribution{font-size:9px;line-height:1.45;background:rgba(255,253,249,.86) !important;border-radius:8px 0 0 0;color:var(--ink-3);padding:1px 6px 1px 5px}
-    .leaflet-control-attribution a{color:var(--ink-2)}
-    .leaflet-control-zoom{border:0 !important;box-shadow:var(--shadow-sm) !important;border-radius:12px !important;overflow:hidden}
-    .leaflet-control-zoom a{border-radius:0 !important;color:var(--ink-2) !important;border-color:var(--line) !important;background:var(--paper) !important}
-    .map-pin{background:transparent;border:0}
-    .map-pin span{display:block;width:26px;height:26px;border-radius:50%;border:2.5px solid #FFFDF9;box-shadow:0 0 0 1px rgba(75,62,120,.20),0 3px 8px rgba(46,40,66,.34);transition:transform .16s,box-shadow .16s;transform:scale(var(--s,1))}
+    .map-pin{position:absolute;width:34px;height:34px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);z-index:2;border-radius:50%;-webkit-tap-highlight-color:transparent}
+    .map-pin span{display:block;width:22px;height:22px;border-radius:50%;border:2.5px solid #FFFDF9;box-shadow:0 0 0 1px rgba(75,62,120,.22),0 2px 7px rgba(46,40,66,.36);transition:transform .16s,box-shadow .16s;transform:scale(var(--s,1))}
+    .map-pin:hover{z-index:4}
     .map-pin:hover span{--s:1.18}
-    .map-pin.active span{--s:1.34;box-shadow:0 0 0 4px rgba(122,102,194,.34),0 0 0 1px rgba(75,62,120,.20),0 5px 12px rgba(46,40,66,.36)}
+    .map-pin.active{z-index:5}
+    .map-pin.active span{--s:1.38;box-shadow:0 0 0 4px rgba(122,102,194,.36),0 0 0 1px rgba(75,62,120,.22),0 5px 13px rgba(46,40,66,.38)}
+    @media (min-width:761px){
+      .map-pin{width:40px;height:40px}
+      .map-pin span{width:26px;height:26px}
+    }
+    .map-legend{max-width:640px;margin:6px auto 0;display:flex;flex-wrap:nowrap;gap:4px 10px;align-items:center;justify-content:flex-start;overflow-x:auto;padding:0 2px;font-size:10.5px;color:var(--ink-2);line-height:1.45;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .map-legend::-webkit-scrollbar{display:none}
+    @media (min-width:761px){ .map-legend{flex-wrap:wrap;justify-content:center;overflow:visible} }
+    .map-legend .lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    .map-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;border:1.5px solid #FFFDF9;box-shadow:0 0 0 1px rgba(75,62,120,.14)}
+    .map-outside{max-width:640px;margin:10px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--shadow-sm)}
+    .mo-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .mo-title{font-size:12px;font-weight:700;color:var(--lav-deep)}
+    .mo-sub{font-size:11px;font-weight:400;color:var(--ink-3);margin-left:4px}
+    .mo-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .mo-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;transition:border-color .15s,background .15s,color .15s}
+    .mo-chip i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+    .mo-chip:hover{border-color:var(--line-strong);color:var(--lav-deep)}
+    .mo-chip[aria-pressed="true"]{background:var(--lav-soft);border-color:rgba(122,102,194,.5);color:var(--lav-deep);box-shadow:0 2px 7px rgba(122,102,194,.14)}
+    .mo-chip small{font-weight:400;color:var(--ink-3);font-size:10.5px}
+    .mo-empty{font-size:11.5px;color:var(--ink-3)}
+    .map-outside.highlight{animation:mo-glow 1s ease-out}
+    @keyframes mo-glow{0%{box-shadow:0 0 0 0 rgba(122,102,194,.4),var(--shadow-sm)}100%{box-shadow:0 0 0 10px rgba(122,102,194,0),var(--shadow-sm)}}
 
     .map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;gap:11px;background:rgba(255,253,249,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(75,62,120,.18);padding:11px;animation:pop-card .22s ease-out}
     @keyframes pop-card{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -349,11 +363,24 @@
           <div class="chips" id="mapCatChips" role="group" aria-label="카테고리 필터"></div>
           <div class="map-toolbar-row">
             <span class="map-count" id="mapCount">불러오는 중…</span>
-            <button type="button" class="link-btn" id="mapFitBtn">전체 핀 보기</button>
+            <button type="button" class="link-btn" id="mapFitBtn">그 외 3곳 보기 ↓</button>
           </div>
         </div>
         <div class="map-wrap">
-          <div id="map" class="map" role="application" aria-label="병점·동탄 맛집 지도"></div>
+          <div id="map" class="map" role="application" aria-label="병점·동탄 맛집 수채화 지도">
+            <div class="wc-stage">
+              <img class="wc-bg" id="wcBg" src="images/map_watercolor_bg.jpg" width="780" height="960" alt="" draggable="false">
+              <div class="wc-labels" id="wcLabels" aria-label="주요 랜드마크">
+                <span class="wc-lm" style="left:25.64%;top:10.42%">병점역<small>1호선</small></span>
+                <span class="wc-lm" style="left:32.05%;top:40.63%">서동탄역</span>
+                <span class="wc-lm" style="left:51.28%;top:34.90%">동탄센트럴파크</span>
+                <span class="wc-lm" style="left:52.56%;top:57.50%">반석산</span>
+                <span class="wc-lm" style="left:75.90%;top:59.17%">동탄역<small>SRT·GTX</small></span>
+                <span class="wc-lm" style="left:66.15%;top:78.33%">동탄호수공원</span>
+              </div>
+              <div class="wc-pins" id="wcPins"></div>
+            </div>
+          </div>
           <!-- 핀을 누르면 아래 카드가 나타나요 -->
           <div class="map-card" id="mapCard" hidden>
             <div class="mc-thumb" id="mcThumb"></div>
@@ -368,6 +395,14 @@
               <div class="mc-actions" id="mcActions"></div>
             </div>
           </div>
+        </div>
+        <div class="map-legend" id="mapLegend" aria-label="종류별 핀 색상 안내"></div>
+        <div class="map-outside" id="mapOutside">
+          <div class="mo-head">
+            <span class="mo-title">그 외 지역<span class="mo-sub">수원·서울 3곳</span></span>
+            <span class="mo-sub">눌러서 바로 보기</span>
+          </div>
+          <div class="mo-chips" id="outsideChips" role="group" aria-label="권역 외 맛집"></div>
         </div>
       </section>
 
@@ -476,9 +511,7 @@
 
   <!-- 1) 맛집 데이터 (여기만 고치면 맛집이 추가돼요!) -->
   <script src="places.js"></script>
-  <!-- 2) 지도 라이브러리 Leaflet (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <!-- 3) 화면 동작 스크립트 -->
+  <!-- 2) 화면 동작 스크립트 -->
   <script>
   (function () {
     'use strict';
@@ -602,7 +635,6 @@
         b.tabIndex = on ? 0 : -1;
       });
       $$('.panel').forEach(function (p) { p.hidden = (p.id !== 'panel-' + name); });
-      if (name === 'map' && map) { setTimeout(function () { map.invalidateSize(); }, 40); }
       if (!opts.noHash) {
         try { history.replaceState(null, '', '#' + name); } catch (e) { /* file:// 에서도 안전하게 무시 */ }
       }
@@ -708,171 +740,163 @@
       }
     }
 
-    /* ────────────── 지도 탭 ────────────── */
-    var map = null, markerLayer = null;
-    var markers = {};
-    var HOME = { center: [37.193, 127.066], zoom: 12 };
-    var tilesLoaded = 0, tileErrors = 0, tileNoticeShown = false, tileCheckTimer = null;
+    /* ────────────── 지도 탭 (수채화 일러스트 동네 지도) ────────────── */
+    /* places.js의 lat/lng → 수채화 배경 좌표(%) :
+       기준점 3곳(병점역·동탄역·동탄호수공원)으로 맞춘 유사변환 (780×960 기준) */
+    var MAP_T = {
+      lat0: 37.19, lng0: 127.07,
+      mPerLat: 110540, mPerLng: 111320 * Math.cos(37.19 * Math.PI / 180),
+      cr: 0.063297153901, ci: 0.036634322584,
+      tr: 398.182646, ti: 512.437462,
+      w: 780, h: 960
+    };
+    /* 핀끼리·랜드마크 라벨과 겹치지 않게 살짝 밀어 둔 미세 조정값(배경 %p) */
+    var PIN_NUDGE = {
+      p01: [1.27, -1.23], p02: [0.36, 2.90], p03: [-7.03, 1.76], p04: [-0.45, 1.70],
+      p05: [1.81, -2.53], p06: [0.00, 3.84], p07: [-1.70, 1.58], p08: [2.62, 1.15],
+      p09: [4.25, 1.69], p10: [3.04, -1.25], p11: [0.54, -1.84], p12: [2.32, 1.37],
+      p13: [-1.75, 2.03], p14: [-0.97, -1.58], p15: [0.01, -2.00], p16: [3.09, 2.70],
+      p18: [1.75, -0.76], p20: [-3.35, -0.56], p22: [0.28, -4.52], p23: [-3.03, 0.12],
+      p24: [-0.41, 0.54], p26: [-4.01, -0.23], p27: [-0.50, -3.34], p28: [-1.95, 2.31],
+      p29: [2.79, 0.29], p31: [-4.48, -1.38], p32: [1.75, 4.09], p33: [0.00, -1.27],
+      p35: [1.44, 0.48], p36: [-2.63, 0.85], p37: [0.97, -6.47], p38: [-2.66, 3.32]
+    };
+    var pins = {};        /* id → 핀 버튼 */
+    var outsideList = []; /* 지도 밖(수원·서울) 맛집 */
 
-    function showMapFallback() {
-      var el = $('#map');
-      el.classList.remove('map');
-      el.innerHTML = '<div class="map-fallback">' +
-        '<span class="mf-ico" aria-hidden="true">🗺️</span>' +
-        '<p>지도를 불러오지 못했어요.<br>인터넷 연결이 끊겼거나 지도 서버(CDN)가 막힌 경우예요.<br>아래 <b>리스트</b> 탭에서 맛집을 그대로 확인할 수 있어요!</p>' +
-        '<button type="button" class="btn btn-blog" id="fallbackToList">📋 리스트로 보기</button>' +
-      '</div>';
-      var b = $('#fallbackToList');
-      if (b) b.addEventListener('click', function () { setTab('list'); });
-      $('#mapCount').textContent = '지도를 표시할 수 없어요';
-      var fit = $('#mapFitBtn');
-      if (fit) fit.hidden = true;
-      var chips = $('#mapCatChips');
-      if (chips) chips.hidden = true;
+    function projectPlace(p) {
+      var X = (p.lng - MAP_T.lng0) * MAP_T.mPerLng;
+      var Y = -(p.lat - MAP_T.lat0) * MAP_T.mPerLat;
+      var px = MAP_T.cr * X - MAP_T.ci * Y + MAP_T.tr;
+      var py = MAP_T.ci * X + MAP_T.cr * Y + MAP_T.ti;
+      var q = { x: px / MAP_T.w * 100, y: py / MAP_T.h * 100 };
+      var n = PIN_NUDGE[p.id];
+      if (n) { q.x += n[0]; q.y += n[1]; }
+      return q;
+    }
+    function isOnMap(p) {
+      if (!hasCoord(p)) return false;
+      var q = projectPlace(p);
+      return q.x >= 0 && q.x <= 100 && q.y >= 0 && q.y <= 110;
+    }
+    function findPlace(id) {
+      for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
+      return null;
     }
 
-    function showTileNotice() {
-      if (tileNoticeShown || !map) return;
-      tileNoticeShown = true;
-      var wrap = $('.map-wrap');
-      if (!wrap || $('#mapNotice')) return;
-      var d = document.createElement('div');
-      d.className = 'map-notice';
-      d.id = 'mapNotice';
-      d.setAttribute('role', 'status');
-      d.textContent = '지도 배경(타일)을 불러오지 못했어요. 핀은 그대로 누를 수 있고, 리스트 탭도 정상이에요.';
-      wrap.appendChild(d);
+    function renderMapLegend() {
+      var el = $('#mapLegend');
+      if (!el) return;
+      el.innerHTML = CATS.map(function (c) {
+        var col = catColor(c);
+        return '<span class="lg"><i style="background:' + col.dot + '"></i>' + esc(c) + '</span>';
+      }).join('');
     }
-    function hideTileNotice() {
-      var n = $('#mapNotice');
-      if (n) n.remove();
-      tileNoticeShown = false;
+
+    function renderOutsideChips() {
+      var box = $('#outsideChips');
+      if (!box) return;
+      var list = outsideList.filter(function (p) {
+        return state.mapCat === '전체' || p.category === state.mapCat;
+      });
+      if (!list.length) {
+        box.innerHTML = '<span class="mo-empty">이 종류의 권역 외 맛집은 없어요.</span>';
+        return;
+      }
+      box.innerHTML = list.map(function (p) {
+        var col = catColor(p.category);
+        return '<button type="button" class="mo-chip" data-id="' + esc(p.id) + '" aria-pressed="' + (selectedId === p.id ? 'true' : 'false') + '">' +
+          '<i style="background:' + col.dot + '"></i>' + esc(p.name) + '<small>' + esc(p.area) + '</small></button>';
+      }).join('');
     }
 
     function initMap() {
-      if (typeof window.L === 'undefined' || !window.L || typeof L.map !== 'function') {
-        showMapFallback();
-        return;
-      }
-      try {
-        map = L.map('map', {
-          center: HOME.center,
-          zoom: HOME.zoom,
-          minZoom: 9,
-          maxZoom: 19,
-          zoomControl: true,
-          scrollWheelZoom: true,
-          attributionControl: true
-        });
-        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
-          subdomains: 'abc',
-          maxZoom: 19,
-          detectRetina: true,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Tiles: <a href="https://www.hotosm.org/" target="_blank" rel="noopener">HOT</a> · hosted by <a href="https://openstreetmap.fr/" target="_blank" rel="noopener">OSM France</a>'
-        }).on('tileload', function () {
-          tilesLoaded++;
-          hideTileNotice();
-        }).on('tileerror', function () {
-          tileErrors++;
-          if (tileErrors >= 6) showTileNotice();
-        }).addTo(map);
-
-        markerLayer = L.layerGroup().addTo(map);
-        PLACES.filter(hasCoord).forEach(function (p) {
-          var c = catColor(p.category);
-          var m = L.marker([p.lat, p.lng], {
-            icon: L.divIcon({
-              className: 'map-pin',
-              html: '<span style="background:' + c.dot + '"></span>',
-              iconSize: [26, 26],
-              iconAnchor: [13, 13]
-            }),
-            title: p.name,
-            riseOnHover: true
-          });
-          m.on('click', function () { selectPlace(p.id, true); });
-          markers[p.id] = m;
-          m.addTo(markerLayer);
-        });
-
-        tileCheckTimer = setTimeout(function () {
-          if (tilesLoaded === 0) showTileNotice();
-        }, 6000);
-
-        applyMapFilter(false);
-      } catch (err) {
-        if (window.console && console.error) console.error('지도 초기화 오류', err);
-        showMapFallback();
-      }
+      var box = $('#wcPins');
+      if (!box) return;
+      box.innerHTML = '';
+      pins = {};
+      outsideList = [];
+      PLACES.forEach(function (p) {
+        if (!hasCoord(p)) return;
+        if (!isOnMap(p)) { outsideList.push(p); return; }
+        var q = projectPlace(p);
+        q.x = Math.min(97.5, Math.max(2.5, q.x));
+        q.y = Math.min(97.5, Math.max(2.5, q.y));
+        var col = catColor(p.category);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'map-pin';
+        b.setAttribute('data-id', p.id);
+        b.setAttribute('title', p.name);
+        b.setAttribute('aria-label', p.name + ' 위치 보기');
+        b.style.left = q.x.toFixed(2) + '%';
+        b.style.top = q.y.toFixed(2) + '%';
+        b.innerHTML = '<span style="background:' + col.dot + '"></span>';
+        b.addEventListener('click', function () { selectPlace(p.id, true); });
+        box.appendChild(b);
+        pins[p.id] = b;
+      });
+      renderMapLegend();
+      renderOutsideChips();
+      applyMapFilter();
     }
 
     function mapFiltered() {
       return PLACES.filter(function (p) {
-        return hasCoord(p) && (state.mapCat === '전체' || p.category === state.mapCat);
+        return isOnMap(p) && (state.mapCat === '전체' || p.category === state.mapCat);
       });
     }
 
-    function applyMapFilter(fit) {
+    function applyMapFilter() {
       var list = mapFiltered();
       var visible = {};
       list.forEach(function (p) { visible[p.id] = true; });
-      Object.keys(markers).forEach(function (id) {
-        if (visible[id]) {
-          if (!markerLayer.hasLayer(markers[id])) markerLayer.addLayer(markers[id]);
-        } else {
-          if (markerLayer.hasLayer(markers[id])) markerLayer.removeLayer(markers[id]);
-        }
+      Object.keys(pins).forEach(function (id) {
+        if (visible[id]) pins[id].removeAttribute('hidden');
+        else pins[id].setAttribute('hidden', '');
       });
-      $('#mapCount').textContent = list.length + '곳 표시 중';
-      if (selectedId && !visible[selectedId]) closeMapCard();
-      if (fit && map) {
-        mapShowAll = false;
-        $('#mapFitBtn').textContent = '전체 핀 보기';
-        if (state.mapCat === '전체') {
-          map.setView(HOME.center, HOME.zoom);
-        } else if (list.length === 1) {
-          map.setView([list[0].lat, list[0].lng], 15);
-        } else if (list.length > 1) {
-          var b = L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
-          map.fitBounds(b, { padding: [40, 40], maxZoom: 14 });
-        }
+      $('#mapCount').textContent = '병점·동탄 ' + list.length + '곳 표시 중';
+      renderOutsideChips();
+      if (selectedId) {
+        var sel = findPlace(selectedId);
+        var selVisible = sel && (state.mapCat === '전체' || sel.category === state.mapCat);
+        if (!selVisible) closeMapCard();
       }
     }
 
     function fitAllPins() {
-      if (!map) return;
-      var coords = PLACES.filter(hasCoord).map(function (p) { return [p.lat, p.lng]; });
-      if (!coords.length) return;
-      if (mapShowAll) {
-        mapShowAll = false;
-        $('#mapFitBtn').textContent = '전체 핀 보기';
-        if (state.mapCat === '전체') map.setView(HOME.center, HOME.zoom);
-        else applyMapFilter(true);
-      } else {
-        mapShowAll = true;
-        $('#mapFitBtn').textContent = '병점·동탄 보기';
-        map.fitBounds(L.latLngBounds(coords), { padding: [30, 30] });
-      }
+      var row = $('#mapOutside');
+      if (!row) return;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.remove('highlight');
+      void row.offsetWidth;
+      row.classList.add('highlight');
     }
 
     function closeMapCard() {
       selectedId = null;
       $('#mapCard').hidden = true;
-      Object.keys(markers).forEach(function (id) {
-        var el = markers[id].getElement();
-        if (el) el.classList.remove('active');
+      Object.keys(pins).forEach(function (id) {
+        pins[id].classList.remove('active');
+        pins[id].removeAttribute('aria-pressed');
+      });
+      $$('#outsideChips .mo-chip').forEach(function (ch) {
+        ch.setAttribute('aria-pressed', 'false');
       });
     }
 
     function selectPlace(id, fromMap) {
-      var p = null;
-      for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) { p = PLACES[i]; break; }
+      var p = findPlace(id);
       if (!p) return;
       selectedId = id;
 
-      Object.keys(markers).forEach(function (mid) {
-        var el = markers[mid].getElement();
-        if (el) el.classList.toggle('active', mid === id);
+      Object.keys(pins).forEach(function (mid) {
+        pins[mid].classList.toggle('active', mid === id);
+        if (mid === id) pins[mid].setAttribute('aria-pressed', 'true');
+        else pins[mid].removeAttribute('aria-pressed');
+      });
+      $$('#outsideChips .mo-chip').forEach(function (ch) {
+        ch.setAttribute('aria-pressed', ch.getAttribute('data-id') === id ? 'true' : 'false');
       });
 
       $('#mcThumb').className = 'mc-thumb' + (p.thumb ? '' : ' noimg');
@@ -885,14 +909,19 @@
       rateEl.innerHTML = rateHtml;
       rateEl.hidden = !rateHtml;
       $('#mcOne').textContent = p.oneLiner;
-      $('#mcActions').innerHTML = actionButtons(p, true);
+      $('#mcActions').innerHTML = actionButtons(p, false);
       $('#mapCard').hidden = false;
 
-      if (fromMap && map && p.lat && p.lng) {
-        var needPan = !map.getBounds().pad(-0.2).contains([p.lat, p.lng]);
-        if (needPan) map.panTo([p.lat, p.lng]);
+      if (!isOnMap(p)) {
+        var row = $('#mapOutside');
+        if (row) {
+          row.classList.remove('highlight');
+          void row.offsetWidth;
+          row.classList.add('highlight');
+        }
       }
     }
+
 
     /* ────────────── 오늘 뭐 먹지? (룰렛) ────────────── */
     var roBusy = false, roLast = null, roTimer = null;
@@ -952,14 +981,14 @@
           state.mapCat = '전체';
           renderAllChips();
           setTab('map');
-          if (map) {
-            setTimeout(function () {
-              map.invalidateSize();
-              map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14));
-              applyMapFilter(false);
-              selectPlace(p.id, false);
-            }, 60);
-          }
+          setTimeout(function () {
+            applyMapFilter();
+            selectPlace(p.id, false);
+            if (!isOnMap(p)) {
+              var row = $('#mapOutside');
+              if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }, 60);
         });
       } else {
         roOne.textContent = '두구두구… 오늘의 한 끼는?!';
@@ -1074,10 +1103,15 @@
         if (!chip) return;
         state.mapCat = chip.getAttribute('data-value');
         renderAllChips();
-        applyMapFilter(true);
+        applyMapFilter();
       });
       $('#mapFitBtn').addEventListener('click', fitAllPins);
       $('#mcClose').addEventListener('click', closeMapCard);
+      $('#outsideChips').addEventListener('click', function (e) {
+        var chip = e.target.closest ? e.target.closest('.mo-chip') : null;
+        if (!chip) return;
+        selectPlace(chip.getAttribute('data-id'), false);
+      });
 
       // 리스트 — 검색
       var input = $('#searchInput');
