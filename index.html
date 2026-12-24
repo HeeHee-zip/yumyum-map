@@ -108,8 +108,8 @@
       .tab{font-size:14.5px;padding:11px 8px;border-radius:13px}
     }
     @media (max-width:760px){
-      .tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:1200;border-radius:16px;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(75,62,120,.16)}
-      body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 22px)}
+      .tabs{position:fixed;left:0;right:0;bottom:0;z-index:1200;gap:6px;border-radius:0;border-left:0;border-right:0;border-bottom:0;border-top:1px solid var(--line);padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:var(--paper);box-shadow:0 -4px 18px rgba(75,62,120,.08)}
+      body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px)}
     }
 
     /* ---------- 공통: 칩·배지·버튼 ---------- */
