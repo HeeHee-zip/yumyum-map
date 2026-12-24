@@ -1,6 +1,6 @@
-# 🍽️ 희희의 냠냠맵 — 맛집 추가 & 배포 초간단 가이드
+# 🍽️ 히히의 냠냠맵 — 맛집 추가 & 배포 초간단 가이드
 
-이 폴더(`oneul-hanip-map`)는 인스타그램 `@oneul.hanip.zip`과 블로그 `Daheehee's TMI BOX`에 링크를 걸어 **누구나 들어와서 볼 수 있는 희희의 냠냠맵(맛집 지도) 웹페이지**예요.
+이 폴더(`oneul-hanip-map`)는 인스타그램 `@oneul.hanip.zip`과 블로그 `Daheehee's TMI BOX`에 링크를 걸어 **누구나 들어와서 볼 수 있는 히히의 냠냠맵(맛집 지도) 웹페이지**예요.
 
 - **라이브 주소**: https://heehee-zip.github.io/yumyum-map/
 - **GitHub 저장소**: https://github.com/HeeHee-zip/yumyum-map

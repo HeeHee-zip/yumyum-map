@@ -1,0 +1,20 @@
+{
+  "name": "히히의 냠냠맵",
+  "short_name": "히히의 냠냠맵",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F1FB",
+  "theme_color": "#F5F1FB",
+  "icons": [
+    {
+      "src": "images/apple-touch-icon.png?v=1",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
