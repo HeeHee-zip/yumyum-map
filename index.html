@@ -493,7 +493,7 @@
           <div class="chips" id="mapCatChips" role="group" aria-label="카테고리 필터"></div>
           <div class="map-toolbar-row">
             <span class="map-count" id="mapCount">불러오는 중…</span>
-            <button type="button" class="link-btn" id="mapFitBtn">그 외 3곳 보기 ↓</button>
+            <button type="button" class="link-btn" id="mapFitBtn">그 외 4곳 보기 ↓</button>
           </div>
         </div>
         <div class="map-stage">
@@ -530,13 +530,13 @@
           <div class="map-guide" id="mapGuide">
             <span class="mg-ico" aria-hidden="true">📍</span>
             <strong class="mg-title">지도에서 핀을 눌러 보세요!</strong>
-            <p class="mg-text">핀을 누르면 가게 소개·사심별점·블로그 후기가 여기에 나타나요.<br>핀 색깔은 음식 종류를, 아래 ‘그 외 지역’은 수원·서울 맛집을 보여 줘요.</p>
+            <p class="mg-text">핀을 누르면 가게 소개·사심별점·블로그 후기가 여기에 나타나요.<br>핀 색깔은 음식 종류를, 아래 ‘그 외 지역’은 수원·서울·시흥 맛집을 보여 줘요.</p>
           </div>
         </div>
         <div class="map-legend" id="mapLegend" aria-label="종류별 핀 색상 안내"></div>
         <div class="map-outside" id="mapOutside">
           <div class="mo-head">
-            <span class="mo-title">그 외 지역<span class="mo-sub">수원·서울 3곳</span></span>
+            <span class="mo-title">그 외 지역<span class="mo-sub">수원·서울·시흥 4곳</span></span>
             <span class="mo-sub">눌러서 바로 보기</span>
           </div>
           <div class="mo-chips" id="outsideChips" role="group" aria-label="권역 외 맛집"></div>
@@ -647,7 +647,7 @@
   </noscript>
 
   <!-- 1) 맛집 데이터 (여기만 고치면 맛집이 추가돼요!) -->
-  <script src="places.js?v=41"></script>
+  <script src="places.js?v=42"></script>
   <!-- 2) 화면 동작 스크립트 -->
   <script>
   (function () {
@@ -680,7 +680,7 @@
     }
 
     var CAT_ORDER = ['한식', '고기·구이', '일식·초밥', '라멘·면', '족발·보쌈', '양식·퓨전', '중식·아시안', '카페·디저트', '술집·포차'];
-    var AREA_ORDER = ['병점', '동탄', '수원·오산', '서울'];
+    var AREA_ORDER = ['병점', '동탄', '수원·오산', '시흥', '서울'];
     var CAT_COLOR = {
       '한식':      { dot: '#C47E93', ink: '#8A4A62' },   /* 더스티 로즈 */
       '고기·구이': { dot: '#9A7E70', ink: '#6A5146' },   /* 모카 브라운 */

@@ -676,5 +676,20 @@ window.PLACES = [
     status: "visited",
     myRating: 4.5,
     naverRating: null
+  },
+  {
+    id: "p42",
+    name: "해담온 거북섬본점",
+    area: "시흥",
+    category: "한식",
+    oneLiner: "거북섬 갓 지은 해산물 솥밥·직화 생선구이·해물장 한상 — 다음에 가볼 곳!",
+    blogUrl: "",
+    naverMapUrl: "https://naver.me/5dh1fzzA",
+    lat: 37.321207,
+    lng: 126.677772,
+    thumb: "",
+    status: "planned",
+    myRating: null,
+    naverRating: null
   }
 ];
