@@ -691,5 +691,20 @@ window.PLACES = [
     status: "planned",
     myRating: null,
     naverRating: null
+  },
+  {
+    id: "p43",
+    name: "해돈집",
+    area: "병점",
+    category: "고기·구이",
+    oneLiner: "병점 진안동 제주 오겹살·목살 500g과 해신탕 — 다음에 가볼 곳!",
+    blogUrl: "",
+    naverMapUrl: "https://map.naver.com/p/search/%ED%95%B4%EB%8F%88%EC%A7%91%20%EB%B3%91%EC%A0%90",
+    lat: 37.214120,
+    lng: 127.040318,
+    thumb: "",
+    status: "planned",
+    myRating: null,
+    naverRating: null
   }
 ];
