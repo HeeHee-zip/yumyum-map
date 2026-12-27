@@ -155,9 +155,12 @@
     .wc-labels,.wc-pins{position:absolute;inset:0}
     .wc-lm{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;font-family:var(--font-serif);font-weight:700;font-size:11px;line-height:1.35;letter-spacing:-.02em;color:#4E3F72;background:rgba(255,252,244,.86);border:1px solid rgba(150,130,110,.34);border-radius:999px;padding:2px 8px;box-shadow:0 2px 7px rgba(75,62,120,.12),inset 0 1px 0 rgba(255,255,255,.6);white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.55)}
     .wc-lm small{font-size:8.5px;font-weight:400;letter-spacing:0;color:#7A6C92;background:rgba(234,226,248,.78);border-radius:999px;padding:0 5px;line-height:1.55}
+    /* 동탄1 핀 밀집 구역의 광장 라벨은 살짝 작게 */
+    .wc-lm.wc-plaza{font-size:10px;padding:1px 6px;letter-spacing:-.03em}
     @media (min-width:761px){
       .wc-lm{font-size:13px;padding:3px 11px;gap:5px}
       .wc-lm small{font-size:10px;padding:1px 7px}
+      .wc-lm.wc-plaza{font-size:12px;padding:2px 8px}
     }
     .map-pin{position:absolute;width:34px;height:34px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);z-index:2;border-radius:50%;-webkit-tap-highlight-color:transparent}
     .map-pin span{display:block;width:22px;height:22px;border-radius:50%;border:2.5px solid #FFFDF9;box-shadow:0 0 0 1px rgba(75,62,120,.22),0 2px 7px rgba(46,40,66,.36);transition:transform .16s,box-shadow .16s;transform:scale(var(--s,1))}
@@ -555,6 +558,8 @@
                 <span class="wc-lm" style="left:52.56%;top:57.50%">반석산</span>
                 <span class="wc-lm" style="left:75.90%;top:59.17%">동탄역<small>SRT·GTX</small></span>
                 <span class="wc-lm" style="left:66.15%;top:78.33%">동탄호수공원</span>
+                <span class="wc-lm wc-plaza" style="left:71.70%;top:42.20%">북광장</span>
+                <span class="wc-lm wc-plaza" style="left:56.30%;top:53.00%">남광장</span>
               </div>
               <div class="wc-pins" id="wcPins"></div>
             </div>
