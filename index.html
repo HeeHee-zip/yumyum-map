@@ -464,7 +464,7 @@
     }
 
     /* ============================================================
-       🎄 크리스마스 BGM 바 — 헤더 바로 아래 · 탭 위
+       🎵 BGM 바 — 헤더 바로 아래 · 탭 위
        · 기본은 얇은 알약 한 줄(iframe 없음), ▶ 재생을 누를 때만 미니 플레이어를 펼쳐요
        · 참고: 아이폰 사파리는 숨긴 유튜브 재생을 막으므로 재생 중에는 16:9 미니 플레이어를 보여 줘요
        ============================================================ */
@@ -506,17 +506,17 @@
       </div>
     </header>
 
-    <!-- ================= 🎄 크리스마스 BGM 바 ================= -->
-    <section class="bgm-bar" id="bgmBar" aria-label="배경 음악">
+    <!-- ================= 🎵 BGM 바 ================= -->
+    <section class="bgm-bar" id="bgmBar" aria-label="배경 음악: 그냥 흘러가는 대로 · 다온">
       <div class="bgm-row">
-        <span class="bgm-ico" aria-hidden="true">🎄</span>
+        <span class="bgm-ico" aria-hidden="true">🎵</span>
         <span class="bgm-meta">
-          <span class="bgm-title">이 날이 되면</span>
+          <span class="bgm-title">그냥 흘러가는 대로</span>
           <span class="bgm-artist">다온</span>
         </span>
         <button type="button" class="bgm-btn" id="bgmToggle" aria-expanded="false" aria-controls="bgmPlayer">▶ 재생</button>
         <button type="button" class="bgm-close" id="bgmClose" aria-label="배경 음악 바 닫기">×</button>
-        <a class="bgm-link" href="https://youtu.be/aV0_xJ4IWI4" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a class="bgm-link" href="https://youtu.be/mc7vtvDfm88" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       </div>
       <div class="bgm-player" id="bgmPlayer" hidden>
         <div class="bgm-frame" id="bgmFrame"></div>
@@ -1385,9 +1385,9 @@
         });
       }
 
-      // 🎄 크리스마스 BGM 바 — ▶ 재생을 누를 때만 유튜브 iframe을 만들어 붙이고, 정지·닫기 때 바로 제거
+      // 🎵 BGM 바 — ▶ 재생을 누를 때만 유튜브 iframe을 만들어 붙이고, 정지·닫기 때 바로 제거
       var bgmBar = $('#bgmBar'), bgmToggle = $('#bgmToggle'), bgmClose = $('#bgmClose'), bgmPlayer = $('#bgmPlayer'), bgmFrame = $('#bgmFrame');
-      var BGM_SRC = 'https://www.youtube.com/embed/aV0_xJ4IWI4?autoplay=1&loop=1&playlist=aV0_xJ4IWI4&playsinline=1&rel=0';
+      var BGM_SRC = 'https://www.youtube.com/embed/mc7vtvDfm88?autoplay=1&loop=1&playlist=mc7vtvDfm88&playsinline=1&rel=0';
       function bgmStop() {
         if (bgmFrame) bgmFrame.innerHTML = '';
         if (bgmPlayer) bgmPlayer.hidden = true;
@@ -1399,7 +1399,7 @@
           if (bgmBar.classList.contains('is-playing')) { bgmStop(); return; }
           var ifr = document.createElement('iframe');
           ifr.src = BGM_SRC;
-          ifr.title = '이 날이 되면 · 다온';
+          ifr.title = '그냥 흘러가는 대로 · 다온';
           ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
           ifr.setAttribute('allowfullscreen', '');
           ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
