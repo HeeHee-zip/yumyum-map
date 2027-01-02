@@ -704,7 +704,7 @@ window.PLACES = [
     lng: 127.040318,
     thumb: "images/43_haedonjip.jpg",
     status: "visited",
-    myRating: null,
+    myRating: 4.5,
     naverRating: null
   },
   {
@@ -719,7 +719,7 @@ window.PLACES = [
     lng: 127.031209,
     thumb: "images/44_o2-dakgalbi.jpg",
     status: "visited",
-    myRating: null,
+    myRating: 3.5,
     naverRating: null
   },
   {
@@ -734,7 +734,7 @@ window.PLACES = [
     lng: 127.055912,
     thumb: "images/45_onyudam.jpg",
     status: "visited",
-    myRating: null,
+    myRating: 4.5,
     naverRating: null
   }
 ];
